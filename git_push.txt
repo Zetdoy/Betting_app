@@ -1,0 +1,11 @@
+# See what changed
+git status
+
+# Stage changes
+git add -A
+
+# Commit with a clear message
+git commit -m "Explain what changed (e.g., add EU/PL weights, debug endpoints)"
+
+# Push
+git push

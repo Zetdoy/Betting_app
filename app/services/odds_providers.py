@@ -1,10 +1,9 @@
 import httpx
-from typing import Dict, Any, List, Tuple, Optional
+from typing import Dict, Any, List
 
 class TheOddsAPI:
     """
-    Minimal wrapper for TheOddsAPI (https://theoddsapi.com/).
-    We’ll fetch upcoming soccer odds for a given region and market.
+    Minimal wrapper for TheOddsAPI (https://the-odds-api.com/).
     """
     BASE_URL = "https://api.the-odds-api.com/v4"
 
@@ -13,10 +12,10 @@ class TheOddsAPI:
 
     async def get_odds(
         self,
-        sport_key: str = "soccer_epl",   # example: English Premier League
-        regions: str = "eu",             # "eu" likely fits Poland
-        markets: str = "h2h",            # 3-way moneyline is "h2h" in many soccer feeds
-        odds_format: str = "decimal"
+        sport_key: str = "soccer_epl",
+        regions: str = "eu",
+        markets: str = "h2h",
+        odds_format: str = "decimal",
     ) -> List[Dict[str, Any]]:
         params = {
             "apiKey": self.api_key,
@@ -29,7 +28,9 @@ class TheOddsAPI:
             r = await client.get(url, params=params)
             r.raise_for_status()
             return r.json()
-        async def list_sports(self) -> list:
+
+    async def list_sports(self) -> List[Dict[str, Any]]:
+        """List available sports and their keys (useful to find Ekstraklasa key)."""
         url = f"{self.BASE_URL}/sports"
         params = {"apiKey": self.api_key, "all": "true"}
         async with httpx.AsyncClient(timeout=20.0) as client:
