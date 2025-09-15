@@ -1,0 +1,40 @@
+# --- Python bytecode / cache ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# --- Virtual envs ---
+.venv/
+venv/
+env/
+
+# --- IDE / OS junk ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Secrets ---
+.env
+.env.*
+!*.example
+
+# --- Data / Heavy files (don't version these by default) ---
+data/
+datasets/
+*.parquet
+*.feather
+*.pkl
+*.joblib
+*.csv
+*.xlsx
+*.bin
+*.onnx
+models/
+!models/README.md  # keep a placeholder readme if you want the folder
+
+# --- Logs / temp ---
+logs/
+*.log
+tmp/

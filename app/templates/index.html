@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Value Bets (MVP)</h1>
+<p class="muted">League: {{ sport_key }} • Region: {{ regions }} • Bankroll: {{ bankroll|round(2) }} PLN</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Match</th>
+      <th>Outcome</th>
+      <th>Best Book</th>
+      <th>Best Odds</th>
+      <th>Fair Odds</th>
+      <th>Edge %</th>
+      <th>Kelly × Conf</th>
+      <th>Stake (PLN)</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td>{{ row.match }}</td>
+      <td>{{ row.outcome }}</td>
+      <td>{{ row.best_book }}</td>
+      <td>{{ "%.2f"|format(row.best_odds) }}</td>
+      <td>{{ "%.2f"|format(row.fair_odds) if row.fair_odds else "-" }}</td>
+      <td class="{{ 'pos' if row.edge_pct and row.edge_pct >= 0 else 'neg' }}">{{ "%.2f%%"|format((row.edge_pct or 0.0)*100) }}</td>
+      <td>{{ "%.3f"|format(row.kelly) }} × {{ "%.2f"|format(row.conf_mult) }}</td>
+      <td class="{{ 'pos' if row.stake_pln and row.stake_pln>0 else 'muted' }}">{{ "%.2f"|format(row.stake_pln or 0) }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<p class="muted">Tip: Only rows with positive Edge% are interesting. Stake uses half-Kelly baseline and raises with confidence.</p>
+{% endblock %}
